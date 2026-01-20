@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가네의 9가지 수업사태와 초등 국어 성취기준</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-light: #e0e7ff;
+            --secondary-color: #ec4899;
+            --accent-color: #8b5cf6;
+            --text-color: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --timeline-line: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            position: relative;
+        }
+
+        /* Timeline Line */
+        .container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--timeline-line);
+            border-radius: 2px;
+            z-index: 0;
+        }
+
+        .event-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .event-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-card:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .card-content {
+            width: 45%;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .event-card:nth-child(even) .card-content {
+            border-left: none;
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .card-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Step Number Circle */
+        .step-number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            box-shadow: 0 0 0 5px var(--bg-color);
+            z-index: 2;
+        }
+
+        .event-card:nth-child(even) .step-number {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .event-title {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .event-card:nth-child(even) .event-title {
+            color: var(--secondary-color);
+            border-color: #fce7f3; /* Pink-100 */
+        }
+
+        .info-group {
+            margin-bottom: 1rem;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-text {
+            font-size: 1rem;
+            color: #374151;
+        }
+
+        .standard-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .event-card:nth-child(even) .standard-tag {
+            background: #fce7f3;
+            color: var(--secondary-color);
+        }
+
+        .activity-box {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .activity-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container::before {
+                left: 30px;
+            }
+            .event-card {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-left: 30px;
+            }
+            .event-card:nth-child(odd) {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .step-number {
+                left: 0;
+                transform: translate(-50%, -50%);
+            }
+            .card-content {
+                width: 100%;
+                margin-left: 20px;
+                border: none !important;
+                border-top: 5px solid var(--primary-color) !important;
+            }
+            .event-card:nth-child(even) .card-content {
+                border-top: 5px solid var(--secondary-color) !important;
+            }
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .event-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0; 
+        }
+
+        /* Stagger animations */
+        .event-card:nth-child(1) { animation-delay: 0.1s; }
+        .event-card:nth-child(2) { animation-delay: 0.2s; }
+        .event-card:nth-child(3) { animation-delay: 0.3s; }
+        .event-card:nth-child(4) { animation-delay: 0.4s; }
+        .event-card:nth-child(5) { animation-delay: 0.5s; }
+        .event-card:nth-child(6) { animation-delay: 0.6s; }
+        .event-card:nth-child(7) { animation-delay: 0.7s; }
+        .event-card:nth-child(8) { animation-delay: 0.8s; }
+        .event-card:nth-child(9) { animation-delay: 0.9s; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>가네의 9가지 수업사태</h1>
+        <div class="subtitle">초등학교 국어 성취기준을 적용한 수업 지도안 시각화</div>
+        <p style="margin-top: 1rem; font-weight: 300;">주제: 주장과 근거를 판단하며 듣고 말하기</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Step 1 -->
+        <div class="event-card">
+            <div class="step-number">1</div>
+            <div class="card-content">
+                <h3 class="event-title">주의 획득 (Gain Attention)</h3>
+                <span class="standard-tag">[6국01-01] 생략된 내용 추론하며 듣기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">의도적으로 생략된 정보가 있는 대화 영상 제시</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">대화를 들으며 빠진 내용을 추측해 보기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="event-card">
+            <div class="step-number">2</div>
+            <div class="card-content">
+                <h3 class="event-title">학습 목표 제시 (Inform Objectives)</h3>
+                <span class="standard-tag">[6국01-02] 주장과 근거의 타당성 평가하며 듣기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">주장과 근거를 판단하며 듣고 말하는 목표 안내</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">학습 목표를 듣고 활동 예측하기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="event-card">
+            <div class="step-number">3</div>
+            <div class="card-content">
+                <h3 class="event-title">선수 학습 회상 (Stimulate Recall)</h3>
+                <span class="standard-tag">[6국02-01] 글 구조를 고려해 요약하기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">이전에 배운 글의 구조와 요약 방법 질문</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">주제·주장·근거 개념 떠올리기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="event-card">
+            <div class="step-number">4</div>
+            <div class="card-content">
+                <h3 class="event-title">자극 제시 (Present Stimulus)</h3>
+                <span class="standard-tag">[6국02-02] 생략·함축 내용 추론하기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">주장과 근거가 포함된 설명 글 제시</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">글을 읽으며 생략된 의미 추론하기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="event-card">
+            <div class="step-number">5</div>
+            <div class="card-content">
+                <h3 class="event-title">학습 안내 제공 (Provide Guidance)</h3>
+                <span class="standard-tag">[6국01-03] 질문하며 적극적으로 듣고 말하기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">질문 만들기 예시와 판단 기준 제시</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">주제와 관련된 질문 작성하기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="event-card">
+            <div class="step-number">6</div>
+            <div class="card-content">
+                <h3 class="event-title">수행 유도 (Elicit Performance)</h3>
+                <span class="standard-tag">[6국01-06] 토의에 협력적으로 참여하기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">모둠 토의 과제 제시</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">주장과 근거를 비교하며 토의 참여</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="event-card">
+            <div class="step-number">7</div>
+            <div class="card-content">
+                <h3 class="event-title">피드백 제공 (Provide Feedback)</h3>
+                <span class="standard-tag">[6국01-07] 근거를 들어 토론하기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">근거의 타당성에 대해 즉각적 피드백 제공</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">의견을 수정·보완하기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div class="event-card">
+            <div class="step-number">8</div>
+            <div class="card-content">
+                <h3 class="event-title">수행 평가 (Assess Performance)</h3>
+                <span class="standard-tag">[6국02-03] 내용과 표현의 타당성 평가하기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">토의 참여도와 주장 평가 체크리스트 활용</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">자기 평가 및 상호 평가</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 9 -->
+        <div class="event-card">
+            <div class="step-number">9</div>
+            <div class="card-content">
+                <h3 class="event-title">파지 및 전이 (Enhance Retention & Transfer)</h3>
+                <span class="standard-tag">[6국01-02] 주장과 근거의 타당성 평가하며 듣기</span>
+                
+                <div class="activity-box">
+                    <div class="activity-item">
+                        <span class="icon">👩‍🏫</span>
+                        <div>
+                            <span class="info-label">교사 활동</span>
+                            <p class="info-text">일상 대화·미디어에서 주장 판단 과제 제시</p>
+                        </div>
+                    </div>
+                    <div style="margin: 0.5rem 0; border-bottom: 1px dashed #cbd5e1;"></div>
+                    <div class="activity-item">
+                        <span class="icon">👶</span>
+                        <div>
+                            <span class="info-label">학습자 활동</span>
+                            <p class="info-text">다른 상황에 적용해 보기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: #6b7280; font-size: 0.9rem;">
+        &copy; 2026 디지털도서관. 교육과정 연구 및 개발.
+    </footer>
+
+</body>
+</html>

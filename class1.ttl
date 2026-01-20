@@ -1,0 +1,177 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix edu:  <http://example.org/lessonplan#> .
+
+#################################################
+# Core Classes
+#################################################
+
+edu:LessonPlan rdf:type owl:Class ;
+    rdfs:label "수업 지도안"@ko .
+
+edu:InstructionalEvent rdf:type owl:Class ;
+    rdfs:label "가네의 수업 사태"@ko .
+
+edu:AchievementStandard rdf:type owl:Class ;
+    rdfs:label "성취기준"@ko .
+
+edu:TeacherActivity rdf:type owl:Class ;
+    rdfs:label "교사 활동"@ko .
+
+edu:LearnerActivity rdf:type owl:Class ;
+    rdfs:label "학습자 활동"@ko .
+
+#################################################
+# Object Properties
+#################################################
+
+edu:hasEvent rdf:type owl:ObjectProperty ;
+    rdfs:domain edu:LessonPlan ;
+    rdfs:range edu:InstructionalEvent ;
+    rdfs:label "포함하는 수업 사태"@ko .
+
+edu:addressesStandard rdf:type owl:ObjectProperty ;
+    rdfs:domain edu:InstructionalEvent ;
+    rdfs:range edu:AchievementStandard ;
+    rdfs:label "연계 성취기준"@ko .
+
+edu:hasTeacherActivity rdf:type owl:ObjectProperty ;
+    rdfs:domain edu:InstructionalEvent ;
+    rdfs:range edu:TeacherActivity ;
+    rdfs:label "교사 활동"@ko .
+
+edu:hasLearnerActivity rdf:type owl:ObjectProperty ;
+    rdfs:domain edu:InstructionalEvent ;
+    rdfs:range edu:LearnerActivity ;
+    rdfs:label "학습자 활동"@ko .
+
+#################################################
+# Achievement Standards
+#################################################
+
+edu:Std_6Kor01_01 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국01-01] 생략된 내용 추론하며 듣기"@ko .
+
+edu:Std_6Kor01_02 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국01-02] 주장과 근거의 타당성 평가하며 듣기"@ko .
+
+edu:Std_6Kor01_03 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국01-03] 질문하며 적극적으로 듣고 말하기"@ko .
+
+edu:Std_6Kor01_06 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국01-06] 토의에 협력적으로 참여하기"@ko .
+
+edu:Std_6Kor01_07 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국01-07] 근거를 들어 토론하기"@ko .
+
+edu:Std_6Kor02_01 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국02-01] 글 구조를 고려해 요약하기"@ko .
+
+edu:Std_6Kor02_02 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국02-02] 생략·함축 내용 추론하기"@ko .
+
+edu:Std_6Kor02_03 rdf:type edu:AchievementStandard ;
+    rdfs:label "[6국02-03] 내용과 표현의 타당성 평가하기"@ko .
+
+#################################################
+# Lesson Plan
+#################################################
+
+edu:ListeningSpeakingLesson
+    rdf:type edu:LessonPlan ;
+    rdfs:label "주장과 근거를 판단하며 듣고 말하기 수업"@ko ;
+    edu:hasEvent edu:GainAttention ,
+                 edu:InformObjectives ,
+                 edu:StimulateRecall ,
+                 edu:PresentStimulus ,
+                 edu:ProvideGuidance ,
+                 edu:ElicitPerformance ,
+                 edu:ProvideFeedback ,
+                 edu:AssessPerformance ,
+                 edu:EnhanceRetentionTransfer .
+
+#################################################
+# Instructional Events
+#################################################
+
+edu:GainAttention
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "주의 획득"@ko ;
+    edu:addressesStandard edu:Std_6Kor01_01 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "의도적으로 생략된 정보가 있는 대화 영상 제시"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "대화를 들으며 빠진 내용을 추측해 보기"@ko ] .
+
+edu:InformObjectives
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "학습 목표 제시"@ko ;
+    edu:addressesStandard edu:Std_6Kor01_02 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "주장과 근거를 판단하며 듣고 말하는 목표 안내"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "학습 목표를 듣고 활동 예측하기"@ko ] .
+
+edu:StimulateRecall
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "선수 학습 회상"@ko ;
+    edu:addressesStandard edu:Std_6Kor02_01 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "이전에 배운 글의 구조와 요약 방법 질문"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "주제·주장·근거 개념 떠올리기"@ko ] .
+
+edu:PresentStimulus
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "자극 제시"@ko ;
+    edu:addressesStandard edu:Std_6Kor02_02 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "주장과 근거가 포함된 설명 글 제시"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "글을 읽으며 생략된 의미 추론하기"@ko ] .
+
+edu:ProvideGuidance
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "학습 안내 제공"@ko ;
+    edu:addressesStandard edu:Std_6Kor01_03 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "질문 만들기 예시와 판단 기준 제시"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "주제와 관련된 질문 작성하기"@ko ] .
+
+edu:ElicitPerformance
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "수행 유도"@ko ;
+    edu:addressesStandard edu:Std_6Kor01_06 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "모둠 토의 과제 제시"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "주장과 근거를 비교하며 토의 참여"@ko ] .
+
+edu:ProvideFeedback
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "피드백 제공"@ko ;
+    edu:addressesStandard edu:Std_6Kor01_07 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "근거의 타당성에 대해 즉각적 피드백 제공"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "의견을 수정·보완하기"@ko ] .
+
+edu:AssessPerformance
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "수행 평가"@ko ;
+    edu:addressesStandard edu:Std_6Kor02_03 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "토의 참여도와 주장 평가 체크리스트 활용"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "자기 평가 및 상호 평가"@ko ] .
+
+edu:EnhanceRetentionTransfer
+    rdf:type edu:InstructionalEvent ;
+    rdfs:label "파지 및 전이"@ko ;
+    edu:addressesStandard edu:Std_6Kor01_02 ;
+    edu:hasTeacherActivity [ rdf:type edu:TeacherActivity ;
+        rdfs:label "일상 대화·미디어에서 주장 판단 과제 제시"@ko ] ;
+    edu:hasLearnerActivity [ rdf:type edu:LearnerActivity ;
+        rdfs:label "다른 상황에 적용해 보기"@ko ] .
